@@ -8,7 +8,7 @@ permissions:
 jobs:
   check:
     # macOS, so that the tests also cover the real find and xattr tools.
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
