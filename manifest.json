@@ -1,0 +1,10 @@
+{
+	"id": "finder-tag-import",
+	"name": "Finder Tag Import",
+	"version": "0.1.0",
+	"minAppVersion": "1.13.0",
+	"description": "Import macOS Finder tags of Markdown files and their folders into the tags property.",
+	"author": "jothadete",
+	"authorUrl": "https://github.com/jothadete",
+	"isDesktopOnly": true
+}
