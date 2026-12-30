@@ -18,7 +18,7 @@ Before changing a folder or the whole vault, the plugin lists what it is about t
 ## Good to know
 
 - Existing tags are kept. Removing a tag in Finder does not remove it from the note.
-- Obsidian tags cannot contain spaces or consist of digits only. `In progress` becomes `In-progress` and `2024` becomes `_2024`. Other characters that Obsidian does not allow are dropped.
+- Obsidian tags cannot contain spaces or consist of digits only. Words are joined in CamelCase, so `In progress` becomes `InProgress`, and `2024` becomes `_2024`. Other characters that Obsidian does not allow are dropped.
 - Only Markdown files are changed. Other files, such as PDFs, are skipped.
 - The interface is available in English and German.
 

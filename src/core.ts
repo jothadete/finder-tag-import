@@ -44,16 +44,22 @@ export function parseTagPlist(b: Buffer): string[] {
 	return out.map((s) => s.split("\n")[0].normalize("NFC")).filter(Boolean);
 }
 
+/** Joins words in CamelCase, since Obsidian tags cannot contain spaces. Single words keep their case. */
+function camelCase(part: string): string {
+	const words = part.split(/\s+/).filter(Boolean);
+	if (words.length < 2) return words.join("");
+	return words.map((w) => w.replace(/^./u, (c) => c.toUpperCase())).join("");
+}
+
 /** Turns a Finder tag into a valid Obsidian tag, or "" if nothing usable remains. */
 export function toObsidianTag(name: string): string {
 	const tag = name
 		.normalize("NFC")
-		.trim()
-		.replace(/^#+/, "")
-		.replace(/\s+/g, "-")
-		.replace(/[^\p{L}\p{M}\p{N}\p{Extended_Pictographic}\u200d_/-]/gu, "")
-		.replace(/\/{2,}/g, "/")
-		.replace(/^\/|\/$/g, "");
+		.replace(/[^\p{L}\p{M}\p{N}\p{Extended_Pictographic}\u200d\s_/-]/gu, "")
+		.split("/")
+		.map(camelCase)
+		.filter(Boolean)
+		.join("/");
 	// Obsidian does not accept tags made of digits only.
 	return /^[\p{N}/]+$/u.test(tag) ? "_" + tag : tag;
 }

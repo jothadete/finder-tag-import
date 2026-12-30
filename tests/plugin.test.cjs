@@ -14,7 +14,7 @@ const M=require('module'),load=M._load;M._load=(n,...a)=>load(n==='obsidian'?req
 const core=require('../build/core.js'),O=require('./obsidian-stub.cjs'),P=require('../build/main.js').default;
 test('plist',()=>{for(const a of [[],['Rot\n6'],['Büro & Söhne\n0','日本\n2','x'.repeat(300)],Array.from({length:40},(_,i)=>'tag'+i+'\n1')])
  assert.deepEqual(core.parseTagPlist(plist(a)),a.map(s=>s.split('\n')[0]))});
-test('sanitise',()=>{for(const [i,o] of [['Wichtig','Wichtig'],['In Arbeit','In-Arbeit'],['2024','_2024'],['Arbeit/Kunde A','Arbeit/Kunde-A'],['Bu\u0308ro','Büro'],['#x!','x'],['🔥','🔥'],['!!','']])assert.equal(core.toObsidianTag(i),o)});
+test('sanitise',()=>{for(const [i,o] of [['Wichtig','Wichtig'],['In Arbeit','InArbeit'],['in  arbeit','InArbeit'],['rot','rot'],['E-Mail privat','E-MailPrivat'],['Projekt ABC (neu)','ProjektABCNeu'],['über uns','ÜberUns'],['A / b c','A/BC'],['2024','_2024'],['Arbeit/Kunde A','Arbeit/KundeA'],['Bu\u0308ro','Büro'],['#x!','x'],['🔥','🔥'],['!!','']])assert.equal(core.toObsidianTag(i),o)});
 test('existing forms',()=>{assert.deepEqual(core.currentTags('a, b #c'),['a','b','c']);assert.deepEqual(core.currentTags([null,2024,'x']),['2024','x']);assert.deepEqual(core.missingTags(['Rot'],['rot','Neu','neu','']),['Neu'])});
 function app(notes){const files=Object.keys(notes).map(p=>new O.TFile(p));const split=s=>{const m=s.match(/^---\n([\s\S]*?)\n---\n/);return m?[yaml.parse(m[1])||{},s.slice(m[0].length)]:[{},s]};
  return{vault:{getRoot:()=>new O.TFolder('/'),getMarkdownFiles:()=>files,adapter:{getBasePath:()=>'/V',getFullPath:p=>'/V/'+p}},workspace:{on(){},onLayoutReady(f){f()},getActiveFile:()=>files[0]},
@@ -30,7 +30,7 @@ test('end to end',async()=>{
  // on macOS getFullPath may be NFC while find reports NFD; APFS treats them alike, mirror that here
  disk['/V/Pröj/a.md']=disk['/V/Pro\u0308j/a.md'];
  await p.importInto(root,true);
- assert.equal(notes['Pröj/a.md'],'---\ntags:\n  - In-Arbeit\n  - Kunde\n---\nText\n');
+ assert.equal(notes['Pröj/a.md'],'---\ntags:\n  - InArbeit\n  - Kunde\n---\nText\n');
  assert.equal(notes['Pröj/sub/b.md'],orig['Pröj/sub/b.md']);assert.match(notes['Pröj/x.md'],/- Kunde/);
  assert.equal(notes['c.md'],orig['c.md']);assert.equal(notes['d.md'],'D');assert.equal(notes['bad.md'],orig['bad.md']);
  assert.match(O.Notice.log.at(-1),/2 Notizen[\s\S]*bad\.md/);
